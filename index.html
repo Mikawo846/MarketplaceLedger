@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ledger · Аналитика маркетплейсов</title>
+  <link rel="stylesheet" href="/style.css">
+  <script defer src="/app.js"></script>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <div class="logo">
+        <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true">
+          <rect width="34" height="34" fill="#5847d9" rx="10"/>
+          <path d="M8 24V16M16.5 24V10M25 24V6" fill="none" stroke="white" stroke-width="4" stroke-linecap="round"/>
+          <path d="M25 7V12" stroke="#90eed1" stroke-width="4" stroke-linecap="round"/>
+        </svg>Ledger
+      </div>
+      <nav aria-label="Разделы">
+        <button data-page="overview"><span data-icon="grid"></span>Обзор</button>
+        <button data-page="operations"><span data-icon="list"></span>Операции</button>
+        <button data-page="stock"><span data-icon="box"></span>Склад</button>
+      </nav>
+      <span class="local"><i></i>Локальная база</span>
+      <button class="primary" id="create" disabled><span data-icon="plus"></span>Добавить операцию</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <div class="toolbar">
+      <h1 id="title">Финансовый обзор</h1>
+      <div class="row">
+        <button id="period" class="outline"><span data-icon="calendar"></span><span id="range">Весь период</span><span data-icon="down"></span></button>
+        <button id="clear" class="link" hidden>Сбросить</button>
+      </div>
+    </div>
+    <p id="error" role="alert" hidden></p>
+    <div id="content">Загрузка данных…</div>
+  </main>
+
+  <dialog id="filter" aria-labelledby="filter-title">
+    <div class="between"><h2 id="filter-title">Период отчёта</h2><button data-close aria-label="Закрыть" data-icon="close"></button></div>
+    <form id="dates">
+      <div class="fields">
+        <label>С даты<input name="start" type="date" max="9999-12-31"></label>
+        <label>По дату включительно<input name="end" type="date" max="9999-12-31"></label>
+      </div>
+      <p>Показатели продаж и операции — за период. Остатки — на конец последнего дня с учётом всей предыдущей истории.</p>
+      <p role="alert" hidden></p>
+      <div class="between"><button id="all" type="button" class="link">Весь период</button><button class="primary">Применить</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="editor" aria-labelledby="edit-title">
+    <div class="between"><h2 id="edit-title">Новая операция</h2><button data-close aria-label="Закрыть" data-icon="close"></button></div>
+    <form id="entry">
+      <div class="switch" id="kinds">
+        <label><input type="radio" name="kind" value="receipt" checked>Поступление</label>
+        <label><input type="radio" name="kind" value="sale">Продажа</label>
+      </div>
+      <div class="fields">
+        <label>Дата<input type="date" name="day" required max="9999-12-31"></label>
+        <label>Товар<select name="sku"></select></label>
+        <label>Количество, шт.<input name="qty" type="number" step="1" min="1" max="99999" value="1" required></label>
+        <label><span id="price-label">Закупочная цена, ₽/шт.</span><input name="price" inputmode="decimal" placeholder="0,00" required maxlength="11"></label>
+      </div>
+      <fieldset id="sale" disabled hidden>
+        <label>Маркетплейс<select name="market"></select></label>
+        <h3>Расходы на всю продажу, ₽</h3>
+        <div class="fields three">
+          <label>Комиссия<input name="commission" inputmode="decimal" value="0" maxlength="11"></label>
+          <label>Логистика<input name="logistics" inputmode="decimal" value="0" maxlength="11"></label>
+          <label>Реклама<input name="ads" inputmode="decimal" value="0" maxlength="11"></label>
+        </div>
+      </fieldset>
+      <p>Операция сохранится в журнале. Изменение и удаление в демоверсии недоступны.</p>
+      <p role="alert" hidden></p>
+      <div class="between"><button type="button" data-close>Отмена</button><button class="primary" id="save">Сохранить</button></div>
+    </form>
+  </dialog>
+  <dialog id="details" aria-labelledby="detail-title">
+    <div class="between"><h2 id="detail-title">Детализация</h2><button data-close aria-label="Закрыть" data-icon="close"></button></div>
+    <div id="detail-content"></div>
+  </dialog>
+  <div id="toast" role="status" hidden></div>
+</body>
+</html>

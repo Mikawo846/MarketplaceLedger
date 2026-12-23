@@ -1,0 +1,9 @@
+__pycache__/
+*.sqlite*
+*.db*
+.venv/
+.env*
+*.log
+node_modules/
+.vscode/
+.idea/
